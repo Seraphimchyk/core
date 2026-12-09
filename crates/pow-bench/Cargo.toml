@@ -1,0 +1,9 @@
+[package]
+name = "pow-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Clean-room, zero-dependency Rust FIPS 202 SHA3-256d PoW verifier, benchmark harness, and 51% hyperscaler-vs-ASIC cost model (RFC-002)"
+
+[dependencies]
