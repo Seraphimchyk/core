@@ -5,6 +5,7 @@
 
 pub mod emission;
 pub mod merkle;
+pub mod consensus_daa;
 pub mod mersenne31;
 
 /// 32-byte cryptographic digest.
