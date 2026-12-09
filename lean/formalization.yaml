@@ -116,3 +116,51 @@ packages:
         symbol: Mersenne31.field_identity_inverse
         statement_def: Mersenne31.FieldIdentityInverseStmt
         status: verified
+  - name: consensus-daa
+    path: lean/consensus-daa
+    mapped_rust_crate: crates/core-types
+    vector_export_exe: export-vectors
+    verified_vectors_file: vectors/consensus_daa_vectors.json
+    sparse_checkout_paths:
+      - lean/consensus-daa
+    locked_spec_files:
+      - lean/consensus-daa/ConsensusDaa/ConsensusDaaSpec.lean
+    editable_proof_files:
+      - lean/consensus-daa/ConsensusDaa/ConsensusDaaProofs.lean
+    theorems:
+      - id: asert_poly_bounds
+        symbol: ConsensusDaa.asert_poly_bounds
+        statement_def: ConsensusDaa.AsertPolyBoundsStmt
+        status: verified
+      - id: asert_poly_monotone
+        symbol: ConsensusDaa.asert_poly_monotone
+        statement_def: ConsensusDaa.AsertPolyMonotoneStmt
+        status: verified
+      - id: asert_target_clamped
+        symbol: ConsensusDaa.asert_target_clamped
+        statement_def: ConsensusDaa.AsertTargetClampedStmt
+        status: verified
+      - id: asert_exact_schedule_identity
+        symbol: ConsensusDaa.asert_exact_schedule_identity
+        statement_def: ConsensusDaa.AsertExactScheduleIdStmt
+        status: verified
+      - id: asert_halflife_doubling
+        symbol: ConsensusDaa.asert_halflife_doubling
+        statement_def: ConsensusDaa.AsertHalflifeDoublingStmt
+        status: verified
+      - id: asert_halflife_halving
+        symbol: ConsensusDaa.asert_halflife_halving
+        statement_def: ConsensusDaa.AsertHalflifeHalvingStmt
+        status: verified
+      - id: block_work_pos
+        symbol: ConsensusDaa.block_work_pos
+        statement_def: ConsensusDaa.BlockWorkPosStmt
+        status: verified
+      - id: chain_work_strict_extension
+        symbol: ConsensusDaa.chain_work_strict_extension
+        statement_def: ConsensusDaa.ChainWorkStrictExtStmt
+        status: verified
+      - id: block_work_antitone
+        symbol: ConsensusDaa.block_work_antitone
+        statement_def: ConsensusDaa.BlockWorkAntitoneStmt
+        status: verified
