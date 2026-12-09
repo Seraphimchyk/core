@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "generated_by": "lean/consensus-daa (lake exe export-vectors)",
+  "target_spacing_secs": 120,
+  "half_life_secs": 172800,
+  "radix": 65536,
+  "poly_vectors": [
+    {"label": "zero", "x": 0, "poly": 65536},
+    {"label": "quarter", "x": 16384, "poly": 77938},
+    {"label": "half", "x": 32768, "poly": 92674},
+    {"label": "three_quarters", "x": 49152, "poly": 110225},
+    {"label": "max_frac", "x": 65535, "poly": 131071}
+  ],
+  "asert_vectors": [
+    {"label": "exact_schedule_1", "anchor_target": "1000000000000000000", "height_delta": 1, "time_delta": 120, "min_target": "1000", "max_target": "1000000000000000000000000", "next_target": "1000000000000000000"},
+    {"label": "exact_schedule_1440", "anchor_target": "1000000000000000000", "height_delta": 1440, "time_delta": 172800, "min_target": "1000", "max_target": "1000000000000000000000000", "next_target": "1000000000000000000"},
+    {"label": "plus_one_halflife", "anchor_target": "1000000000000000000", "height_delta": 100, "time_delta": 184800, "min_target": "1000", "max_target": "1000000000000000000000000", "next_target": "2000000000000000000"},
+    {"label": "minus_one_halflife", "anchor_target": "1000000000000000000", "height_delta": 2000, "time_delta": 67200, "min_target": "1000", "max_target": "1000000000000000000000000", "next_target": "500000000000000000"},
+    {"label": "plus_half_halflife", "anchor_target": "1000000000000000000", "height_delta": 10, "time_delta": 87600, "min_target": "1000", "max_target": "1000000000000000000000000", "next_target": "1414093017578125000"},
+    {"label": "minus_half_halflife", "anchor_target": "1000000000000000000", "height_delta": 1000, "time_delta": 33600, "min_target": "1000", "max_target": "1000000000000000000000000", "next_target": "707046508789062500"},
+    {"label": "negative_time_delta", "anchor_target": "1000000000000000000", "height_delta": 1, "time_delta": -60, "min_target": "1000", "max_target": "1000000000000000000000000", "next_target": "999275207519531250"},
+    {"label": "slightly_slow_10s", "anchor_target": "1000000000000000000", "height_delta": 50, "time_delta": 6010, "min_target": "1000", "max_target": "1000000000000000000000000", "next_target": "1000030517578125000"},
+    {"label": "slightly_fast_10s", "anchor_target": "1000000000000000000", "height_delta": 50, "time_delta": 5990, "min_target": "1000", "max_target": "1000000000000000000000000", "next_target": "999961853027343750"},
+    {"label": "burst_deep_drop", "anchor_target": "1000000000000000000", "height_delta": 50000, "time_delta": 1000, "min_target": "1000", "max_target": "1000000000000000000000000", "next_target": "35424996"},
+    {"label": "burst_clamp_floor", "anchor_target": "1000000000000000000", "height_delta": 100000, "time_delta": 1000, "min_target": "1000", "max_target": "1000000000000000000000000", "next_target": "1000"},
+    {"label": "stall_clamp_ceiling", "anchor_target": "1000000000000000000", "height_delta": 1, "time_delta": 5000000, "min_target": "1000", "max_target": "1000000000000000000000000", "next_target": "1000000000000000000000000"},
+    {"label": "multi_day_drift_3d", "anchor_target": "1000000000000000000", "height_delta": 1000, "time_delta": 379200, "min_target": "1000", "max_target": "1000000000000000000000000", "next_target": "2828186035156250000"}
+  ]
+}
