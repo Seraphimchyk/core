@@ -37,7 +37,7 @@ This RFC proposes **Double-SHA3-256 (`SHA3-256d`)** over **NIST FIPS 202 `Keccak
 - **PoW Digest:**
   `PoW(H) = SHA3-256(SHA3-256(Serialize_144(H)))`
 - **Permutation Count:** Because `HEADER_BYTES = 144 > 136 = r`, the outer `SHA3-256` absorbs 2 blocks (`136 B` + remaining `8 B` with `0x06...0x80` pad), and the inner `SHA3-256` absorbs 1 block (`32 B` inner digest with pad), totaling **exactly 3 `Keccak-f[1600]` permutations** per header.
-- **Validity Predicate:** Expand `n_bits` to canonical big-endian 256-bit `target` (rejecting negative sign bit `0x0080_0000`, zero mantissa, or exponent `> 32`). Header `H` is valid iff `PoW(H) <= target` under unsigned big-endian 256-bit comparison.
+- **Validity Predicate:** Expand `n_bits` to canonical big-endian 256-bit `target` enforcing 1-to-1 bijection `encode_compact_target(expand_compact_target(n_bits)) == n_bits` (rejecting negative sign bit `0x0080_0000`, zero mantissa, exponent `> 32`, non-canonical leading zeros, and low-byte truncation). Header `H` is valid iff `PoW(H) <= target` under unsigned big-endian 256-bit comparison.
 
 ### 3.2 Fixed 144-Byte Block Header Format (`BlockHeader144`)
 
@@ -45,16 +45,16 @@ All integer fields are serialized in deterministic little-endian order:
 
 | Offset | Size (B) | Field | Type | Rationale |
 | ---: | ---: | :--- | :--- | :--- |
-| `0..4` | 4 | `version` | `u32` | Protocol / ossified header format version (`1`) |
-| `4..36` | 32 | `prev_block_hash` | `[u8; 32]` | `SHA3-256d` PoW digest of parent header |
-| `36..68` | 32 | `tx_merkle_root` | `[u8; 32]` | Merkle root over witness-stripped txids |
-| `68..100` | 32 | `witness_commitment_root` | `[u8; 32]` | Separate commitment to `SLH-DSA` witnesses for light-client / compact-block separation |
-| `100..108` | 8 | `timestamp` | `u64` | 64-bit Unix seconds — avoids Year-2038/2106 `u32` rollover for a 50+ yr ossified L1 |
-| `108..112` | 4 | `n_bits` | `u32` | Compact mantissa/exponent PoW target (aligned with `RFC-001` ASERT DAA) |
-| `112..144` | 32 | `nonce` | `[u8; 32]` | Full 256-bit flat nonce space — eliminates Bitcoin's 32-bit `extranonce` coinbase-Merkle bottleneck for Terahash ASICs |
+| `0..32` | 32 | `nonce` | `[u8; 32]` | Full 256-bit flat nonce serialized first (wholly inside sponge block 0 `0..136`), eliminating any first-block midstate caching shortcut and Bitcoin's 32-bit `extranonce` bottleneck |
+| `32..36` | 4 | `version` | `u32` | Protocol / ossified header format version (`1`) |
+| `36..68` | 32 | `prev_block_hash` | `[u8; 32]` | `SHA3-256d` PoW digest of parent header |
+| `68..100` | 32 | `tx_merkle_root` | `[u8; 32]` | Merkle root over witness-stripped txids |
+| `100..132` | 32 | `witness_commitment_root` | `[u8; 32]` | Separate commitment to `SLH-DSA` witnesses for light-client / compact-block separation |
+| `132..140` | 8 | `timestamp` | `u64` | 64-bit Unix seconds — avoids Year-2038/2106 `u32` rollover for a 50+ yr ossified L1 |
+| `140..144` | 4 | `n_bits` | `u32` | Strictly canonical compact mantissa/exponent PoW target (`encode(expand(n_bits)) == n_bits`, aligned with `RFC-001` ASERT DAA) |
 | **Total** | **144** | — | — | Fits 10 years (`2,628,000` headers) in **`378.4 MB`** |
 
-> **Why placing `nonce` at bytes `112..144` matters:** Bytes `112..136` sit in the first sponge block and bytes `136..144` sit in the second sponge block. Together with the second `SHA3-256` pass, an ASIC pipeline cannot precompute and freeze the first permutation when sweeping the full 256-bit nonce—or if a miner sweeps only bytes `136..144` (`64-bit` fast nonce = `1.84 × 10^19` nonces), every attempt still executes 2 full `Keccak-f[1600]` rounds, preserving uniform preimage resistance without extra memory.
+> **Why nonce-first (`0..32`) matters:** Because `SHA3-256` has rate `r = 136` bytes, placing the entire 32-byte `nonce` at bytes `0..32` guarantees that **every single bit** of the `2^256` nonce space falls strictly inside sponge block 0 (`0..136`). Unlike trailing-nonce layouts where sweeping bytes past offset `136` allows caching the first `Keccak-f[1600]` midstate (`-33.3%` permutations), nonce-first serialization enforces **all 3 `Keccak-f[1600]` permutations on every candidate nonce** with zero midstate shortcut.
 
 ### 3.3 Quantum Resistance (Grover's Algorithm & Surface-Code Timing Analysis)
 
